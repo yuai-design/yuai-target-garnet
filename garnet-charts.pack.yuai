@@ -1,0 +1,287 @@
+// Garnet UI Charts add-on pack for the `garnet` output port.
+// Provides GPU-accelerated data-visualization, statistical, financial, and telemetry chart components.
+
+pack garnet_charts for garnet {
+  capabilities: [gpu_canvas];
+
+  style_type ChartStroke = dimension(px);
+  style_type LegendPosition = top | bottom | left | right | none;
+  style_type CurveInterpolation = linear | smooth | step;
+
+  style_group chart_surface {
+    stroke-width: ChartStroke;
+    grid-color: color;
+    axis-color: color;
+    accent-color: color;
+    legend-position: LegendPosition;
+    curve-interpolation: CurveInterpolation;
+  }
+
+  provides component TimeSeriesChart {
+    doc: "GPU-accelerated streaming multi-series line and area chart with inset Y-axis blur and hover crosshair.";
+    styles: [layout, surface, typography, interactive, chart_surface];
+    property title: String = "";
+    property subtitle: String = "";
+    property series: Any;
+    property unit: String = "";
+    property height: Int = 180;
+    property minCeiling: Float = 0.0;
+    property showLegend: Bool = true;
+    property showGrid: Bool = true;
+    property selectable: Bool = true;
+    event hover(index: Int);
+    event selectRange(start: Int, end: Int);
+    slot header;
+    slot empty;
+  }
+
+  provides component BarChart {
+    doc: "Vertical or horizontal categorical GPU bar chart supporting grouped and stacked modes.";
+    styles: [layout, surface, typography, interactive, chart_surface];
+    property title: String = "";
+    property bars: Any;
+    property categories: Any = [];
+    property unit: String = "";
+    property orientation: String = "vertical";
+    property stacked: Bool = false;
+    property showValues: Bool = false;
+    property height: Int = 200;
+    event hover(index: Int);
+    event selectBar(index: Int, label: String);
+    slot header;
+    slot empty;
+  }
+
+  provides component LineChart {
+    doc: "Anti-aliased multi-series GPU line chart with optional point markers and legend.";
+    styles: [layout, surface, typography, interactive, chart_surface];
+    property title: String = "";
+    property series: Any;
+    property unit: String = "";
+    property smooth: Bool = false;
+    property showPoints: Bool = false;
+    property showLegend: Bool = true;
+    property height: Int = 180;
+    event hover(index: Int);
+    event selectPoint(seriesIndex: Int, pointIndex: Int);
+    slot header;
+    slot empty;
+  }
+
+  provides component AreaChart {
+    doc: "GPU-rendered filled area chart supporting stacked or overlapping series gradients.";
+    styles: [layout, surface, typography, interactive, chart_surface];
+    property title: String = "";
+    property series: Any;
+    property unit: String = "";
+    property stacked: Bool = false;
+    property smooth: Bool = false;
+    property showLegend: Bool = true;
+    property height: Int = 180;
+    event hover(index: Int);
+    event selectRange(start: Int, end: Int);
+    slot header;
+    slot empty;
+  }
+
+  provides component ScatterPlot {
+    doc: "GPU-accelerated 2D scatter and bubble plot with zoomable axes, brush selection, and hover inspection.";
+    styles: [layout, surface, typography, interactive, chart_surface];
+    property title: String = "";
+    property points: Any;
+    property xLabel: String = "";
+    property yLabel: String = "";
+    property xUnit: String = "";
+    property yUnit: String = "";
+    property height: Int = 200;
+    event hoverPoint(index: Int);
+    event selectPoint(index: Int);
+    event brushSelect(xMin: Float, xMax: Float, yMin: Float, yMax: Float);
+    slot header;
+    slot empty;
+  }
+
+  provides component PieChart {
+    doc: "GPU-rendered pie and donut proportional breakdown chart with interactive slice emphasis.";
+    styles: [layout, surface, typography, interactive, chart_surface];
+    property title: String = "";
+    property slices: Any;
+    property innerRadiusRatio: Float = 0.0;
+    property showLabels: Bool = true;
+    property showLegend: Bool = true;
+    property size: Int = 200;
+    event hoverSlice(index: Int, label: String);
+    event selectSlice(index: Int, label: String);
+    slot header;
+    slot center;
+    slot empty;
+  }
+
+  provides component Heatmap {
+    doc: "Interactive 2D bucketed intensity and latency heatmap with range brush selection.";
+    styles: [layout, surface, typography, interactive, chart_surface];
+    property title: String = "";
+    property subtitle: String = "";
+    property columns: Any;
+    property bucketBounds: List(Float) = [];
+    property unit: String = "";
+    property accent: String = "";
+    property height: Int = 190;
+    event hoverCell(column: Int, bucket: Int);
+    event selectRange(startMs: Int, endMs: Int);
+    slot header;
+    slot empty;
+  }
+
+  provides component Histogram {
+    doc: "Bucketed distribution histogram with optional split-ratio ribbon and ranked top-N contributors.";
+    styles: [layout, surface, typography, interactive, chart_surface];
+    property title: String = "";
+    property buckets: Any;
+    property ranked: Any = [];
+    property rankedTitle: String = "Top Contributors";
+    property unit: String = "";
+    property emptyMessage: String = "No distribution data yet.";
+    property height: Int = 210;
+    event hoverBucket(index: Int);
+    event selectBucket(index: Int);
+    event selectRanked(label: String);
+    slot header;
+    slot empty;
+  }
+
+  provides component Sparkline {
+    doc: "Compact inline GPU trend sparkline for KPI cards, table cells, and status strips.";
+    styles: [layout, surface, interactive, chart_surface];
+    property values: List(Float);
+    property accent: String = "";
+    property fill: Bool = true;
+    property strokeWidth: Float = 1.5;
+    property height: Int = 28;
+    event hover(index: Int, value: Float);
+    slot none;
+  }
+
+  provides component Gauge {
+    doc: "Radial arc or semi-circular GPU meter for utilization, saturation, or quota telemetry.";
+    styles: [layout, surface, typography, chart_surface];
+    property value: Float;
+    property min: Float = 0.0;
+    property max: Float = 100.0;
+    property label: String = "";
+    property unit: String = "%";
+    property variant: String = "arc";
+    property size: Int = 120;
+    slot center;
+  }
+
+  provides component FlameGraph {
+    doc: "Microsecond-zoomable collapsible multi-track GPU flamegraph and execution timeline with causal flows.";
+    styles: [layout, surface, typography, interactive, chart_surface];
+    property spans: Any;
+    property tracks: Any = [];
+    property flows: Any = [];
+    property zoom: Float = 1.0;
+    property panMs: Float = 0.0;
+    property spanMs: Float = 0.0;
+    property selectedSpanId: String = "";
+    property emptyMessage: String = "No flamegraph spans recorded.";
+    event selectSpan(id: String);
+    event selectTrack(trackId: String);
+    event toggleTrack(trackId: String);
+    event viewChange(zoom: Float, panMs: Float);
+    slot toolbar;
+    slot empty;
+  }
+
+  provides component Treemap {
+    doc: "Hierarchical squarified GPU treemap visualizing proportional disk, memory, or category weights.";
+    styles: [layout, surface, typography, interactive, chart_surface];
+    property title: String = "";
+    property nodes: Any;
+    property selectedId: String = "";
+    property showLabels: Bool = true;
+    property height: Int = 240;
+    event hoverNode(id: String);
+    event selectNode(id: String);
+    event drillDown(id: String);
+    slot header;
+    slot empty;
+  }
+
+  provides component CandlestickChart {
+    doc: "GPU OHLC candlestick and optional volume chart with crosshair price/time inspection and pan/zoom.";
+    styles: [layout, surface, typography, interactive, chart_surface];
+    property title: String = "";
+    property candles: Any;
+    property showVolume: Bool = true;
+    property unit: String = "";
+    property zoom: Float = 1.0;
+    property pan: Float = 0.0;
+    property height: Int = 240;
+    event hoverCandle(index: Int);
+    event selectCandle(index: Int);
+    event viewChange(zoom: Float, pan: Float);
+    slot header;
+    slot empty;
+  }
+
+  provides component MetricCard {
+    doc: "Compact GPU-rendered KPI telemetry card with prominent value, delta badge, and optional sparkline.";
+    styles: [layout, surface, typography, interactive, chart_surface];
+    property label: String;
+    property value: String;
+    property delta: String = "";
+    property subtitle: String = "";
+    property accent: String = "";
+    property trend: String = "neutral";
+    property height: Int = 94;
+    slot sparkline;
+    slot badge;
+  }
+
+  provides component OverviewStrip {
+    doc: "DevTools-style activity overview strip with elapsed ruler, stacked buckets, trend overlay, and brush time-range sync.";
+    styles: [layout, surface, typography, interactive, chart_surface];
+    property buckets: Any;
+    property spanMs: Float = 0.0;
+    property zoom: Float = 1.0;
+    property panMs: Float = 0.0;
+    property trendColor: String = "";
+    property height: Int = 76;
+    event selectRange(startMs: Float, endMs: Float);
+    event viewChange(zoom: Float, panMs: Float);
+    slot none;
+  }
+
+  provides component SwimlaneChart {
+    doc: "Multi-lane sliding-window Gantt swimlane timeline for OS scheduler threads, fibers, and live utilization.";
+    styles: [layout, surface, typography, interactive, chart_surface];
+    property title: String = "";
+    property spans: Any;
+    property paused: Bool = false;
+    property zoom: Float = 1.0;
+    property pan: Float = 0.0;
+    property emptyMessage: String = "No execution spans recorded.";
+    property height: Int = 240;
+    event selectSpan(lane: String, label: String);
+    event viewChange(zoom: Float, pan: Float);
+    slot header;
+    slot empty;
+  }
+
+  provides component TopologyGrid {
+    doc: "Frosted-glass execution-context and thread-pool topology cards with status halos, queue gauges, and inline steppers.";
+    styles: [layout, surface, typography, interactive, chart_surface];
+    property title: String = "";
+    property groups: Any;
+    property emptyMessage: String = "No topology groups reported.";
+    property autoHeight: Bool = false;
+    property framed: Bool = true;
+    property height: Int = 260;
+    event selectGroup(title: String);
+    event adjustGroup(title: String, delta: Int);
+    slot header;
+    slot empty;
+  }
+}

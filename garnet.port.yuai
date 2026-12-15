@@ -1,0 +1,997 @@
+// Garnet UI native desktop output port manifest & portable `module std` bindings.
+// Covers authentic `garnet-ui` core layout, typography, media/GPU, input controls,
+// desktop workspace/docking, navigation, structured views, overlays, and feedback widgets.
+// Data-visualization & charting widgets live in the companion `garnet_charts` add-on pack.
+
+port garnet {
+  form: desktop;
+  capabilities: [hover, pointer, rich_layout, gpu, native_tooltips, keyboard, drag_drop, clipboard];
+  protocols: [a11y, tooltip, focus, shortcuts];
+
+  global property id: String = null;
+  global property name: String = null;
+  global property testId: String = null;
+  global property tooltip: String = null;
+  global property disabled: Bool = false;
+  global property focusable: Bool = false;
+  global property clip: Bool = false;
+
+  global event click();
+  global event doubleClick();
+  global event contextMenu();
+  global event focus();
+  global event blur();
+  global event hover(entered: Bool);
+  global event mouseEnter();
+  global event mouseLeave();
+  global event pointerDown(x: Float, y: Float, button: Int);
+  global event pointerMove(x: Float, y: Float);
+  global event pointerUp(x: Float, y: Float, button: Int);
+  global event keyDown(key: String);
+  global event keyUp(key: String);
+  global event wheel(dx: Float, dy: Float);
+
+  style_type Length = dimension(px, %);
+  style_type Px = dimension(px);
+  style_type Duration = dimension(ms, s);
+  style_type FlexDirection = column | column-reverse | row | row-reverse;
+  style_type FlexWrap = nowrap | wrap | wrap-reverse;
+  style_type Align = auto | flex-start | start | center | flex-end | end | stretch | baseline;
+  style_type Justify = flex-start | start | center | flex-end | end | space-between | space-around | space-evenly;
+  style_type Overflow = visible | hidden | scroll | auto;
+  style_type Position = relative | absolute;
+  style_type BorderStyle = solid | dashed | none;
+  style_type FontWeight = normal | bold | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900;
+  style_type FontStyle = normal | italic;
+  style_type TextAlign = left | center | right | start | end;
+  style_type TextDecoration = none | underline | line-through;
+  style_type TextTransform = none | uppercase | lowercase | capitalize;
+  style_type WhiteSpace = normal | nowrap | pre | pre-wrap;
+  style_type TextOverflow = clip | ellipsis;
+  style_type Cursor = default | pointer | text | grab | grabbing | col-resize | row-resize | not-allowed | crosshair | move;
+  style_type Visibility = visible | hidden;
+  style_type ObjectFit = fill | contain | cover | none | scale-down;
+
+  style_group layout {
+    display: flex | grid | none;
+    flex: any;
+    flex-direction: FlexDirection;
+    flex-wrap: FlexWrap;
+    flex-grow: number(0..);
+    flex-shrink: number(0..);
+    flex-basis: Length;
+    align-items: Align;
+    align-self: Align;
+    align-content: Align;
+    justify-content: Justify;
+    justify-self: Align;
+    order: number;
+    gap: Px;
+    row-gap: Px;
+    column-gap: Px;
+    grid-template-columns: any;
+    grid-template-rows: any;
+    grid-column: any;
+    grid-row: any;
+    grid-auto-flow: row | column | dense;
+    grid-auto-columns: any;
+    grid-auto-rows: any;
+    place-items: any;
+    place-content: any;
+    place-self: any;
+    box-sizing: border-box | content-box;
+    aspect-ratio: number(0..);
+    width: Length;
+    height: Length;
+    min-width: Length;
+    min-height: Length;
+    max-width: Length;
+    max-height: Length;
+    padding: Px;
+    padding-top: Px;
+    padding-right: Px;
+    padding-bottom: Px;
+    padding-left: Px;
+    padding-inline: Px;
+    padding-block: Px;
+    margin: Length;
+    margin-top: Length;
+    margin-right: Length;
+    margin-bottom: Length;
+    margin-left: Length;
+    margin-inline: Length;
+    margin-block: Length;
+    position: Position;
+    top: Length;
+    right: Length;
+    bottom: Length;
+    left: Length;
+    inset: Length;
+    z-index: number;
+  }
+
+  style_group surface {
+    background: color;
+    background-color: color;
+    background-image: any;
+    fill: color;
+    stroke: color;
+    border: any;
+    border-top: any;
+    border-right: any;
+    border-bottom: any;
+    border-left: any;
+    border-width: Px;
+    border-style: BorderStyle;
+    border-color: color;
+    border-top-width: Px;
+    border-right-width: Px;
+    border-bottom-width: Px;
+    border-left-width: Px;
+    border-top-color: color;
+    border-right-color: color;
+    border-bottom-color: color;
+    border-left-color: color;
+    outline: any;
+    outline-width: Px;
+    outline-style: BorderStyle;
+    outline-color: color;
+    outline-offset: Px;
+    corner-radius: Px;
+    border-radius: Px;
+    border-top-left-radius: Px;
+    border-top-right-radius: Px;
+    border-bottom-right-radius: Px;
+    border-bottom-left-radius: Px;
+    opacity: number(0..1);
+    visibility: Visibility;
+    box-shadow: any;
+    backdrop-blur: Px;
+    gpu-blur: Px;
+    backdrop-filter: any;
+    filter: any;
+    transform: any;
+    transform-origin: any;
+    mix-blend-mode: normal | multiply | screen | overlay | darken | lighten;
+    clip-path: any;
+    overflow: Overflow;
+    overflow-x: Overflow;
+    overflow-y: Overflow;
+  }
+
+  style_group typography {
+    color: color;
+    font-family: string;
+    font-size: Px;
+    font-weight: FontWeight;
+    font-style: FontStyle;
+    font-variant-numeric: normal | tabular-nums | lining-nums | proportional-nums;
+    line-height: number(0..);
+    letter-spacing: Px;
+    text-align: TextAlign;
+    text-decoration: TextDecoration;
+    text-transform: TextTransform;
+    text-shadow: any;
+    white-space: WhiteSpace;
+    text-overflow: TextOverflow;
+    word-break: normal | break-all | keep-all | break-word;
+    overflow-wrap: normal | break-word | anywhere;
+    vertical-align: baseline | top | middle | bottom;
+    user-select: none | text | all;
+  }
+
+  style_group interactive {
+    cursor: Cursor;
+    pointer-events: auto | none;
+    transition: any;
+    transition-property: string;
+    transition-duration: Duration;
+    transition-timing-function: string;
+    transition-delay: Duration;
+    animation: any;
+  }
+
+  style_group scroll {
+    overflow: Overflow;
+    overflow-x: Overflow;
+    overflow-y: Overflow;
+    scrollbar-width: auto | thin | none;
+    scrollbar-color: any;
+    overscroll-behavior: auto | contain | none;
+  }
+
+  // --- Core Layout & Surface Containers ---
+
+  provides component Panel {
+    doc: "Core Garnet UI surface container backed by Yoga flex layout and GPU BoxStyle rendering.";
+    styles: [layout, surface, interactive];
+    property title: String = "";
+    property subtitle: String = "";
+    property bordered: Bool = false;
+    property padded: Bool = false;
+    slot default;
+    slot header;
+    slot actions;
+    slot footer;
+  }
+
+  provides component Column {
+    doc: "Vertical flex layout container aligning children along the column axis.";
+    styles: [layout, surface, interactive];
+    property gap: Float = 0.0;
+    property align: String = "stretch";
+    property justify: String = "start";
+    property wrap: Bool = false;
+    slot default;
+  }
+
+  provides component Row {
+    doc: "Horizontal flex layout container aligning children along the row axis.";
+    styles: [layout, surface, interactive];
+    property gap: Float = 0.0;
+    property align: String = "stretch";
+    property justify: String = "start";
+    property wrap: Bool = false;
+    slot default;
+  }
+
+  provides component Spacer {
+    doc: "Flexible layout spacer absorbing free main-axis space inside a Row or Column.";
+    styles: [layout];
+    property grow: Float = 1.0;
+    slot none;
+  }
+
+  provides component ScrollView {
+    doc: "Scrollable clipping viewport supporting wheel scrolling and smooth scrollbars.";
+    styles: [layout, surface, scroll, interactive];
+    property axis: String = "vertical";
+    property showScrollbar: Bool = true;
+    event scroll(x: Float, y: Float);
+    slot default;
+  }
+
+  provides component VirtualList {
+    doc: "Virtualized fixed- or variable-height list container for large collections.";
+    styles: [layout, surface, scroll, interactive];
+    property count: Int;
+    property rowHeight: Float = 28.0;
+    property overscan: Int = 4;
+    property selectedIndex: Int = -1;
+    event select(index: Int);
+    event scroll(offset: Float);
+    slot default;
+    slot empty;
+  }
+
+  provides component Card {
+    doc: "Elevated frosted-glass or surface card container with optional header, actions, and footer.";
+    styles: [layout, surface, typography, interactive];
+    property title: String = "";
+    property subtitle: String = "";
+    property interactive: Bool = false;
+    property selected: Bool = false;
+    slot default;
+    slot header;
+    slot actions;
+    slot footer;
+  }
+
+  provides component Divider {
+    doc: "Hairline horizontal or vertical separator rule with optional inset label.";
+    styles: [layout, surface, typography];
+    property orientation: String = "horizontal";
+    property label: String = "";
+    property inset: Int = 0;
+    slot none;
+  }
+
+  // --- Text & Rich Typography ---
+
+  provides component Label {
+    doc: "MSDF GPU-rendered text label supporting theme foreground colors, weight, and truncation.";
+    styles: [layout, surface, typography, interactive];
+    property text: String = "";
+    property size: Float = 14.0;
+    property weight: String = "normal";
+    property truncate: Bool = false;
+    slot default;
+  }
+
+  provides component RichText {
+    doc: "Multi-span styled rich text and inline markup widget with clickable links.";
+    styles: [layout, surface, typography, interactive];
+    property markup: String = "";
+    property selectable: Bool = false;
+    event linkClick(href: String);
+    slot default;
+  }
+
+  provides component Link {
+    doc: "Interactive clickable text or navigation link styled with Garnet Link marker semantics.";
+    styles: [layout, surface, typography, interactive];
+    property label: String = "";
+    property href: String = "";
+    property external: Bool = false;
+    slot default;
+  }
+
+  provides component CodeView {
+    doc: "Syntax-highlighted monospace source viewer with line numbers and active-line emphasis.";
+    styles: [layout, surface, typography, scroll, interactive];
+    property source: String;
+    property language: String = "";
+    property startLine: Int = 1;
+    property highlightLine: Int = 0;
+    property showLineNumbers: Bool = true;
+    property wrapLines: Bool = false;
+    property readOnly: Bool = true;
+    event selectLine(line: Int);
+    event change(source: String);
+    slot header;
+  }
+
+  // --- Media, Icons & Direct GPU Surfaces ---
+
+  provides component Picture {
+    doc: "Image or vector drawing element rendered directly onto the Garnet GPU scene graph.";
+    styles: [layout, surface, interactive];
+    style object-fit: ObjectFit;
+    property src: String = "";
+    property alt: String = "";
+    property fit: String = "contain";
+    property width: Int = 0;
+    property height: Int = 0;
+    slot none;
+  }
+
+  provides component Icon {
+    doc: "Crisp vector or MSDF glyph icon rendered from Garnet's icon atlas.";
+    styles: [layout, surface, typography, interactive];
+    property name: String;
+    property size: Int = 16;
+    property color: String = "";
+    property label: String = "";
+    slot none;
+  }
+
+  provides component Avatar {
+    doc: "Circular user or service avatar displaying initials, image source, and optional status indicator.";
+    styles: [layout, surface, typography, interactive];
+    property name: String;
+    property initials: String = "";
+    property src: String = "";
+    property size: Int = 36;
+    property status: String = "";
+    slot none;
+  }
+
+  provides component Canvas {
+    doc: "Direct Garnet 2D vector drawing surface backed by a host Handle.";
+    styles: [layout, surface, interactive];
+    property surface: Handle;
+    property width: Int = 0;
+    property height: Int = 0;
+    property interactive: Bool = true;
+    slot overlay;
+  }
+
+  provides component GpuSurface {
+    doc: "Direct GPU texture, framebuffer, or custom shader viewport hosted inside the Garnet scene graph.";
+    styles: [layout, surface, interactive];
+    property surface: Handle;
+    property width: Int = 0;
+    property height: Int = 0;
+    property pixelRatio: Float = 1.0;
+    property vsync: Bool = true;
+    event resize(width: Int, height: Int);
+    slot overlay;
+  }
+
+  // --- Interactive Controls & Inputs ---
+
+  provides component Button {
+    doc: "Interactive pressable button supporting text, icons, hover/pressed states, and keyboard activation.";
+    styles: [layout, surface, typography, interactive];
+    property label: String = "";
+    property variant: String = "default";
+    property size: String = "md";
+    property loading: Bool = false;
+    slot default;
+    slot leading;
+    slot trailing;
+  }
+
+  provides component TextField {
+    doc: "Single- or multi-line editable text input with cursor, selection, clipboard, and IME support.";
+    styles: [layout, surface, typography, interactive];
+    property value: String = "";
+    property placeholder: String = "";
+    property multiline: Bool = false;
+    property password: Bool = false;
+    property readOnly: Bool = false;
+    property maxLength: Int = 0;
+    event input(value: String);
+    event change(value: String);
+    event submit(value: String);
+    slot none;
+  }
+
+  provides component SearchInput {
+    doc: "Filter and search text input with leading search glyph and clear action.";
+    styles: [layout, surface, typography, interactive];
+    property value: String = "";
+    property placeholder: String = "Search...";
+    property clearable: Bool = true;
+    event input(value: String);
+    event submit(value: String);
+    event clear();
+    slot trailing;
+  }
+
+  provides component NumberInput {
+    doc: "Numeric stepper input with bounds clamping, step increments, and optional unit suffix.";
+    styles: [layout, surface, typography, interactive];
+    property value: Float;
+    property min: Float = -1000000000.0;
+    property max: Float = 1000000000.0;
+    property step: Float = 1.0;
+    property precision: Int = 0;
+    property unit: String = "";
+    event change(value: Float);
+    event commit(value: Float);
+    slot none;
+  }
+
+  provides component Checkbox {
+    doc: "Boolean checkbox control with optional label and indeterminate state.";
+    styles: [layout, surface, typography, interactive];
+    property label: String = "";
+    property checked: Bool = false;
+    property indeterminate: Bool = false;
+    event change(checked: Bool);
+    slot none;
+  }
+
+  provides component Switch {
+    doc: "Sliding boolean toggle switch control with optional label.";
+    styles: [layout, surface, typography, interactive];
+    property label: String = "";
+    property checked: Bool = false;
+    event change(checked: Bool);
+    slot none;
+  }
+
+  provides component Slider {
+    doc: "Continuous or stepped range slider control with drag scrubbing and keyboard adjustments.";
+    styles: [layout, surface, typography, interactive];
+    property value: Float;
+    property min: Float = 0.0;
+    property max: Float = 1.0;
+    property step: Float = 0.0;
+    property label: String = "";
+    event change(value: Float);
+    event commit(value: Float);
+    slot none;
+  }
+
+  provides component Select {
+    doc: "Dropdown option selector trigger opening a floating Garnet selection menu.";
+    styles: [layout, surface, typography, interactive];
+    property options: List(String);
+    property selectedIndex: Int = 0;
+    property placeholder: String = "";
+    event change(index: Int, value: String);
+    slot none;
+  }
+
+  provides component RadioGroup {
+    doc: "Vertical or horizontal radio button group for mutually exclusive single-choice selection.";
+    styles: [layout, surface, typography, interactive];
+    property options: List(String);
+    property selectedIndex: Int = 0;
+    property orientation: String = "vertical";
+    event change(index: Int, value: String);
+    slot none;
+  }
+
+  provides component ToggleGroup {
+    doc: "Grouped toggle buttons supporting single- or multi-select filter toggles.";
+    styles: [layout, surface, typography, interactive];
+    property options: List(String);
+    property selected: List(Int) = [];
+    property exclusive: Bool = false;
+    event change(selected: List(Int));
+    slot none;
+  }
+
+  provides component SegmentedControl {
+    doc: "Mutually exclusive pill-well mode selector.";
+    styles: [layout, surface, typography, interactive];
+    property options: List(String);
+    property selectedIndex: Int = 0;
+    event change(index: Int, value: String);
+    slot none;
+  }
+
+  provides component DateRangePicker {
+    doc: "Calendar range picker popover for selecting start and end dates.";
+    styles: [layout, surface, typography, interactive];
+    property start: String = "";
+    property end: String = "";
+    property minDate: String = "";
+    property maxDate: String = "";
+    property placeholder: String = "Select date range";
+    event change(start: String, end: String);
+    slot presets;
+  }
+
+  provides component TimeRangeSelector {
+    doc: "Rolling-window and live/pause time-range selector control.";
+    styles: [layout, surface, typography, interactive];
+    property preset: String = "5m";
+    property presets: List(String) = ["1m", "5m", "15m", "1h", "6h", "24h"];
+    property live: Bool = true;
+    property startMs: Int = 0;
+    property endMs: Int = 0;
+    event selectPreset(preset: String);
+    event selectRange(startMs: Int, endMs: Int);
+    event liveChange(live: Bool);
+    slot trailing;
+  }
+
+  // --- Desktop Workspace, Docking & Containers ---
+
+  provides component DockLayout {
+    doc: "Multi-panel dockable desktop workspace container with collapsible sidebar, inspector, and bottom drawer.";
+    styles: [layout, surface, interactive];
+    property sidebarWidth: Int = 260;
+    property inspectorWidth: Int = 320;
+    property bottomHeight: Int = 200;
+    property sidebarCollapsed: Bool = false;
+    property inspectorCollapsed: Bool = false;
+    property bottomCollapsed: Bool = true;
+    event resizeSidebar(width: Int);
+    event resizeInspector(width: Int);
+    event resizeBottom(height: Int);
+    slot sidebar;
+    slot main;
+    slot inspector;
+    slot bottom;
+  }
+
+  provides component SplitPane {
+    doc: "Resizable two-pane horizontal or vertical split container with draggable divider.";
+    styles: [layout, surface, interactive];
+    property axis: String = "horizontal";
+    property ratio: Float = 0.5;
+    property minFirst: Int = 120;
+    property minSecond: Int = 120;
+    property collapsible: Bool = false;
+    event resize(ratio: Float);
+    slot first;
+    slot second;
+  }
+
+  provides component TitleBar {
+    doc: "Desktop window title bar with draggable region, subtitle, and leading/center/trailing chrome slots.";
+    styles: [layout, surface, typography, interactive];
+    property title: String = "";
+    property subtitle: String = "";
+    property showWindowControls: Bool = true;
+    property height: Int = 38;
+    slot leading;
+    slot center;
+    slot trailing;
+  }
+
+  provides component Toolbar {
+    doc: "Horizontal or vertical desktop action bar grouping icon buttons, segmented controls, and filters.";
+    styles: [layout, surface, interactive];
+    property orientation: String = "horizontal";
+    property dense: Bool = false;
+    slot default;
+    slot leading;
+    slot trailing;
+  }
+
+  provides component StatusBar {
+    doc: "Bottom desktop workspace status strip for live status messages, counts, and telemetry.";
+    styles: [layout, surface, typography, interactive];
+    property text: String = "";
+    property severity: String = "neutral";
+    property height: Int = 26;
+    slot default;
+    slot leading;
+    slot trailing;
+  }
+
+  provides component Sidebar {
+    doc: "Collapsible navigation or explorer sidebar pane with header and footer regions.";
+    styles: [layout, surface, typography, interactive];
+    property title: String = "";
+    property side: String = "left";
+    property width: Int = 260;
+    property collapsed: Bool = false;
+    event collapseChange(collapsed: Bool);
+    slot default;
+    slot header;
+    slot footer;
+  }
+
+  provides component InspectorPane {
+    doc: "Right-side detail and property inspector drawer for selected nodes or resources.";
+    styles: [layout, surface, typography, interactive];
+    property title: String = "";
+    property subtitle: String = "";
+    property open: Bool = true;
+    property width: Int = 320;
+    event close();
+    slot default;
+    slot header;
+    slot actions;
+    slot footer;
+  }
+
+  provides component TabBar {
+    doc: "Desktop workspace tab strip supporting active selection, closable tabs, and drag reorder.";
+    styles: [layout, surface, typography, interactive];
+    property activeIndex: Int = 0;
+    property closable: Bool = false;
+    property variant: String = "underline";
+    event select(index: Int);
+    event close(index: Int);
+    event reorder(from: Int, to: Int);
+    slot default;
+    slot leading;
+    slot trailing;
+  }
+
+  provides component TabPanel {
+    doc: "Content panel associated with a tab item inside a tabbed workspace view.";
+    styles: [layout, surface, typography, interactive];
+    property id: String;
+    property label: String;
+    property icon: String = "";
+    property badge: String = "";
+    property active: Bool = false;
+    property closable: Bool = false;
+    event activate(id: String);
+    event close(id: String);
+    slot default;
+    slot header;
+  }
+
+  provides component Collapsible {
+    doc: "Expandable disclosure section with header label, optional badge, and collapsible body.";
+    styles: [layout, surface, typography, interactive];
+    property title: String;
+    property open: Bool = true;
+    property badge: String = "";
+    event toggle(open: Bool);
+    slot default;
+    slot actions;
+  }
+
+  provides component Accordion {
+    doc: "Multi-section accordion container coordinating collapsible content panes.";
+    styles: [layout, surface, typography, interactive];
+    property activeIndex: Int = -1;
+    property allowMultiple: Bool = false;
+    event change(index: Int);
+    slot default;
+  }
+
+  // --- Navigation & Structured Data Views ---
+
+  provides component Breadcrumb {
+    doc: "Hierarchical navigation trail showing current workspace path segments.";
+    styles: [layout, surface, typography, interactive];
+    property items: Any;
+    property separator: String = "/";
+    event select(id: String, index: Int);
+    slot none;
+  }
+
+  provides component TreeView {
+    doc: "Hierarchical expandable tree control with keyboard navigation and item selection.";
+    styles: [layout, surface, typography, scroll, interactive];
+    property items: Any;
+    property selectedId: String = "";
+    property expandedIds: List(String) = [];
+    property indent: Int = 16;
+    event select(id: String);
+    event toggle(id: String, expanded: Bool);
+    event activate(id: String);
+    slot empty;
+  }
+
+  provides component DataTable {
+    doc: "Virtualized sortable data table with sticky pinned headers, resizable columns, and row selection.";
+    styles: [layout, surface, typography, scroll, interactive];
+    property columns: Any;
+    property rows: Any;
+    property sortColumn: String = "";
+    property sortAscending: Bool = true;
+    property selectedRowId: String = "";
+    property rowHeight: Int = 28;
+    property striped: Bool = false;
+    event selectRow(id: String, index: Int);
+    event activateRow(id: String, index: Int);
+    event sort(column: String, ascending: Bool);
+    slot toolbar;
+    slot empty;
+  }
+
+  provides component LogViewer {
+    doc: "High-throughput virtualized streaming log viewer with severity filtering, search highlighting, and auto-tail.";
+    styles: [layout, surface, typography, scroll, interactive];
+    property entries: Any;
+    property follow: Bool = true;
+    property filter: String = "";
+    property minLevel: String = "debug";
+    property wrapLines: Bool = false;
+    property showTimestamps: Bool = true;
+    event selectEntry(index: Int);
+    event followChange(follow: Bool);
+    slot toolbar;
+    slot empty;
+  }
+
+  // --- Overlays, Menus & Feedback ---
+
+  provides component Portal {
+    doc: "Top-level overlay portal host rendering floating UI above the main Garnet scene tree.";
+    styles: [layout, surface];
+    property zIndex: Int = 100;
+    slot default;
+  }
+
+  provides component Dialog {
+    doc: "Centered modal dialog overlay with dimmed backdrop, title header, and escape dismissal.";
+    styles: [layout, surface, typography, interactive];
+    property open: Bool = false;
+    property title: String = "";
+    property width: Int = 480;
+    property dismissible: Bool = true;
+    event dismiss();
+    event close();
+    slot default;
+    slot header;
+    slot footer;
+  }
+
+  provides component Popover {
+    doc: "Floating frosted-glass contextual popover anchored relative to a trigger element.";
+    styles: [layout, surface, typography, interactive];
+    property open: Bool = false;
+    property placement: String = "bottom";
+    property width: Int = 260;
+    property gap: Int = 6;
+    property dismissible: Bool = true;
+    event dismiss();
+    slot default;
+    slot trigger;
+  }
+
+  provides component ContextMenu {
+    doc: "Right-click and secondary-action floating menu overlay with keyboard shortcuts and separators.";
+    styles: [layout, surface, typography, interactive];
+    property open: Bool = false;
+    property items: Any = [];
+    property width: Int = 180;
+    event select(id: String);
+    event dismiss();
+    slot default;
+  }
+
+  provides component DropdownMenu {
+    doc: "Trigger-anchored floating dropdown action menu.";
+    styles: [layout, surface, typography, interactive];
+    property open: Bool = false;
+    property items: Any = [];
+    property placement: String = "bottom-start";
+    property width: Int = 180;
+    event openChange(open: Bool);
+    event select(id: String);
+    slot default;
+    slot trigger;
+  }
+
+  provides component CommandPalette {
+    doc: "Fuzzy-searchable floating keyboard command palette overlay for quick actions and navigation.";
+    styles: [layout, surface, typography, interactive];
+    property open: Bool = false;
+    property query: String = "";
+    property placeholder: String = "Type a command...";
+    property actions: Any = [];
+    event queryChange(query: String);
+    event selectAction(id: String);
+    event dismiss();
+    slot default;
+    slot empty;
+  }
+
+  provides component Toast {
+    doc: "Transient floating notification banner with severity styling and automatic dismissal timer.";
+    styles: [layout, surface, typography, interactive];
+    property open: Bool = false;
+    property title: String = "";
+    property message: String;
+    property severity: String = "info";
+    property durationMs: Int = 3000;
+    property closable: Bool = true;
+    event dismiss();
+    event action();
+    slot action;
+  }
+
+  provides component Tooltip {
+    doc: "Native GPU hover tooltip bubble anchored around its child element.";
+    styles: [layout, surface, typography];
+    property text: String;
+    property placement: String = "top";
+    property delayMs: Int = 350;
+    slot default;
+    slot content;
+  }
+
+  provides component Banner {
+    doc: "Inline full-width informational, warning, or diagnostic alert banner.";
+    styles: [layout, surface, typography, interactive];
+    property title: String = "";
+    property message: String;
+    property severity: String = "info";
+    property closable: Bool = false;
+    event dismiss();
+    slot icon;
+    slot actions;
+  }
+
+  provides component Badge {
+    doc: "Compact status indicator or numeric counter badge.";
+    styles: [layout, surface, typography];
+    property text: String;
+    property tone: String = "neutral";
+    property variant: String = "subtle";
+    slot none;
+  }
+
+  provides component Pill {
+    doc: "Rounded capsule pill label or removable filter chip.";
+    styles: [layout, surface, typography, interactive];
+    property label: String;
+    property tone: String = "neutral";
+    property active: Bool = false;
+    property removable: Bool = false;
+    event remove();
+    slot leading;
+    slot trailing;
+  }
+
+  provides component KeyboardKey {
+    doc: "Styled keycap badge displaying a keyboard shortcut chord.";
+    styles: [layout, surface, typography];
+    property text: String;
+    slot none;
+  }
+
+  provides component ProgressBar {
+    doc: "Linear GPU progress indicator supporting determinate fractions and indeterminate shimmer.";
+    styles: [layout, surface, typography];
+    property value: Float = 0.0;
+    property max: Float = 1.0;
+    property indeterminate: Bool = false;
+    property label: String = "";
+    property tone: String = "accent";
+    property height: Int = 12;
+    slot none;
+  }
+
+  provides component Spinner {
+    doc: "Animated GPU loading spinner ring for async queries and host commands.";
+    styles: [layout, surface, typography];
+    property size: Int = 18;
+    property label: String = "";
+    property tone: String = "accent";
+    slot none;
+  }
+
+  provides component Skeleton {
+    doc: "Animated loading placeholder block matching target content dimensions.";
+    styles: [layout, surface];
+    property width: Int = 120;
+    property height: Int = 16;
+    property radius: Int = 4;
+    slot none;
+  }
+}
+
+module std {
+  component Box {
+    fun render {
+      <garnet::Panel>
+        <slot />
+      </garnet::Panel>
+    }
+  }
+
+  component Column {
+    property gap: Float = 0.0
+    fun render {
+      <garnet::Column gap={gap}>
+        <slot />
+      </garnet::Column>
+    }
+  }
+
+  component Row {
+    property gap: Float = 0.0
+    fun render {
+      <garnet::Row gap={gap}>
+        <slot />
+      </garnet::Row>
+    }
+  }
+
+  component Text {
+    property text: String = ""
+    fun render {
+      <garnet::Label text={text}>
+        <slot />
+      </garnet::Label>
+    }
+  }
+
+  component Heading {
+    property text: String = ""
+    property level: Int = 1
+    style heading {
+      font-weight: bold;
+    }
+    fun render {
+      <garnet::Label::heading text={text} size={24.0}>
+        <slot />
+      </garnet::Label>
+    }
+  }
+
+  component Button {
+    property label: String = ""
+    property disabled: Bool = false
+    event click()
+    fun render {
+      <garnet::Button label={label} disabled={disabled} onClick={emit click()}>
+        <slot />
+      </garnet::Button>
+    }
+  }
+
+  component Image {
+    property src: String
+    property alt: String = ""
+    fun render {
+      <garnet::Picture src={src} alt={alt} />
+    }
+  }
+
+  component ScrollView {
+    property axis: String = "vertical"
+    fun render {
+      <garnet::ScrollView axis={axis}>
+        <slot />
+      </garnet::ScrollView>
+    }
+  }
+
+  component Dialog {
+    property open: Bool = false
+    property title: String = ""
+    event close()
+    fun render {
+      <garnet::Dialog open={open} title={title} onClose={emit close()}>
+        <slot />
+      </garnet::Dialog>
+    }
+  }
+}
