@@ -18,6 +18,58 @@
     "DockLayout",
     "SplitPane"
   ],
+  "components": [
+    {
+      "name": "TimeSeriesChart",
+      "doc": "GPU-accelerated streaming line/area chart from garnet-ui-charts.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "series", "ty": "Any", "required": true },
+        { "name": "unit", "ty": "String", "default": "" },
+        { "name": "height", "ty": "Int", "default": 180 }
+      ],
+      "events": [
+        { "name": "hover", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "selectRange", "params": [{ "name": "start", "ty": "Int" }, { "name": "end", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": ["header"] }
+    },
+    {
+      "name": "FlameTimeline",
+      "doc": "Interactive GPU flamegraph / fiber execution timeline.",
+      "properties": [
+        { "name": "spans", "ty": "Any", "required": true },
+        { "name": "zoom", "ty": "Float", "default": 1.0 }
+      ],
+      "events": [
+        { "name": "selectSpan", "params": [{ "name": "id", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "DockLayout",
+      "doc": "Multi-panel dockable workspace container.",
+      "properties": [
+        { "name": "sidebarWidth", "ty": "Int", "default": 260 },
+        { "name": "inspectorWidth", "ty": "Int", "default": 320 }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": ["sidebar", "main", "inspector", "bottom"] }
+    },
+    {
+      "name": "MetricCard",
+      "doc": "Compact KPI card with sparkline and delta badge.",
+      "properties": [
+        { "name": "label", "ty": "String", "required": true },
+        { "name": "value", "ty": "String", "required": true },
+        { "name": "delta", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["sparkline"] }
+    }
+  ],
   "styles": [
     "display", "flex", "flex-direction", "flex-wrap", "flex-grow", "flex-shrink", "flex-basis",
     "align-items", "align-self", "align-content", "justify-content", "justify-self", "order",
