@@ -1,0 +1,14 @@
+name: yuai-target-garnet
+version: 0.1.0
+authors:
+  - Yuai Design
+
+description: |
+  Garnet UI GPU-accelerated desktop output driver and `garnet.port.json` port manifest for Yuai.
+
+dependencies:
+  yuai-source-crystal:
+    github: yuai-design/yuai-source-crystal
+
+crystal: ">= 1.10.0"
+license: MIT

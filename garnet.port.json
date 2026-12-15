@@ -1,0 +1,32 @@
+{
+  "name": "garnet",
+  "form": "desktop",
+  "capabilities": ["hover", "pointer", "rich_layout", "gpu", "native_tooltips"],
+  "primitives": [
+    "Box", "Column", "Row", "Spacer", "Heading", "Text", "Span", "Code",
+    "Link", "Button", "Input", "Select", "Option", "Checkbox", "Toggle",
+    "Form", "List", "Item", "Layer", "Host", "ScrollView", "VirtualList"
+  ],
+  "widgets": [
+    "MetricCard",
+    "TimeSeriesChart",
+    "StackedBarChart",
+    "HistogramChart",
+    "OverviewStrip",
+    "FlameTimeline",
+    "SliceBalanceCard",
+    "DockLayout",
+    "SplitPane"
+  ],
+  "styles": [
+    "padding", "margin", "gap", "border", "corner-radius", "border-radius",
+    "color", "background", "font-family", "font-weight", "font-size", "line-height",
+    "text-align", "text-decoration", "white-space", "text-overflow",
+    "display", "flex-direction", "flex-grow", "flex-shrink", "flex-basis",
+    "align-items", "justify-content", "overflow", "width", "height",
+    "min-width", "min-height", "max-width", "max-height",
+    "opacity", "cursor", "backdrop-blur", "gpu-blur", "z-index"
+  ],
+  "events": ["click", "input", "change", "submit", "focus", "blur", "key", "keydown", "hover", "wheel", "drag"],
+  "normalizes": {}
+}
