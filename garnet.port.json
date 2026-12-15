@@ -10,64 +10,1140 @@
   "widgets": [
     "MetricCard",
     "TimeSeriesChart",
+    "AreaChart",
+    "LineChart",
+    "BarChart",
     "StackedBarChart",
     "HistogramChart",
+    "HeatmapChart",
+    "ScatterChart",
+    "Sparkline",
+    "Gauge",
     "OverviewStrip",
     "FlameTimeline",
+    "WaterfallTimeline",
+    "SwimlaneChart",
+    "TopologyGrid",
     "SliceBalanceCard",
+    "MemoryMap",
+    "CallTree",
+    "GraphEditor",
+    "CurveEditor",
+    "WaveformView",
     "DockLayout",
-    "SplitPane"
+    "SplitPane",
+    "TabBar",
+    "TabPanel",
+    "TitleBar",
+    "StatusBar",
+    "Toolbar",
+    "Sidebar",
+    "InspectorPane",
+    "Panel",
+    "Card",
+    "CollapsibleSection",
+    "Accordion",
+    "Breadcrumb",
+    "TreeView",
+    "DataTable",
+    "LogViewer",
+    "CodeView",
+    "CommandPalette",
+    "Modal",
+    "Popover",
+    "ContextMenu",
+    "DropdownMenu",
+    "Toast",
+    "Tooltip",
+    "Banner",
+    "Badge",
+    "Tag",
+    "Pill",
+    "ProgressBar",
+    "Spinner",
+    "Skeleton",
+    "Divider",
+    "Icon",
+    "KeyboardKey",
+    "Avatar",
+    "Slider",
+    "NumberInput",
+    "SearchInput",
+    "SegmentedControl",
+    "ToggleGroup",
+    "RadioGroup",
+    "DateRangePicker",
+    "TimeRangeSelector",
+    "Canvas",
+    "GpuSurface"
   ],
   "components": [
     {
+      "name": "MetricCard",
+      "doc": "Compact GPU-rendered KPI card with prominent value, delta badge, and optional background sparkline.",
+      "properties": [
+        { "name": "label", "ty": "String", "required": true },
+        { "name": "value", "ty": "String", "required": true },
+        { "name": "delta", "ty": "String", "default": "" },
+        { "name": "subtitle", "ty": "String", "default": "" },
+        { "name": "accent", "ty": "String", "default": "" },
+        { "name": "trend", "ty": "String", "default": "neutral" },
+        { "name": "height", "ty": "Int", "default": 94 }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["sparkline", "badge"] }
+    },
+    {
       "name": "TimeSeriesChart",
-      "doc": "GPU-accelerated streaming line/area chart from garnet-ui-charts.",
+      "doc": "GPU-accelerated streaming multi-series line and area chart from garnet-ui-charts with inset Y-axis blur and hover crosshair.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "subtitle", "ty": "String", "default": "" },
+        { "name": "series", "ty": "Any", "required": true },
+        { "name": "unit", "ty": "String", "default": "" },
+        { "name": "height", "ty": "Int", "default": 180 },
+        { "name": "minCeiling", "ty": "Float", "default": 0.0 },
+        { "name": "showLegend", "ty": "Bool", "default": true },
+        { "name": "showGrid", "ty": "Bool", "default": true },
+        { "name": "selectable", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "hover", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "selectRange", "params": [{ "name": "start", "ty": "Int" }, { "name": "end", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": ["header", "empty"] }
+    },
+    {
+      "name": "AreaChart",
+      "doc": "GPU-rendered filled area chart supporting stacked or overlapping series gradients.",
       "properties": [
         { "name": "title", "ty": "String", "default": "" },
         { "name": "series", "ty": "Any", "required": true },
         { "name": "unit", "ty": "String", "default": "" },
+        { "name": "stacked", "ty": "Bool", "default": false },
+        { "name": "smooth", "ty": "Bool", "default": false },
+        { "name": "showLegend", "ty": "Bool", "default": true },
         { "name": "height", "ty": "Int", "default": 180 }
       ],
       "events": [
         { "name": "hover", "params": [{ "name": "index", "ty": "Int" }] },
         { "name": "selectRange", "params": [{ "name": "start", "ty": "Int" }, { "name": "end", "ty": "Int" }] }
       ],
-      "slots": { "default": false, "named": ["header"] }
+      "slots": { "default": false, "named": ["header", "empty"] }
     },
     {
-      "name": "FlameTimeline",
-      "doc": "Interactive GPU flamegraph / fiber execution timeline.",
+      "name": "LineChart",
+      "doc": "Anti-aliased multi-series GPU line chart with optional point markers and legend.",
       "properties": [
-        { "name": "spans", "ty": "Any", "required": true },
-        { "name": "zoom", "ty": "Float", "default": 1.0 }
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "series", "ty": "Any", "required": true },
+        { "name": "unit", "ty": "String", "default": "" },
+        { "name": "smooth", "ty": "Bool", "default": false },
+        { "name": "showPoints", "ty": "Bool", "default": false },
+        { "name": "showLegend", "ty": "Bool", "default": true },
+        { "name": "height", "ty": "Int", "default": 180 }
       ],
       "events": [
-        { "name": "selectSpan", "params": [{ "name": "id", "ty": "String" }] }
+        { "name": "hover", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "selectPoint", "params": [{ "name": "seriesIndex", "ty": "Int" }, { "name": "pointIndex", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": ["header", "empty"] }
+    },
+    {
+      "name": "BarChart",
+      "doc": "Vertical or horizontal categorical GPU bar chart with value labels and hover tooltips.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "bars", "ty": "Any", "required": true },
+        { "name": "unit", "ty": "String", "default": "" },
+        { "name": "orientation", "ty": "String", "default": "vertical" },
+        { "name": "showValues", "ty": "Bool", "default": false },
+        { "name": "height", "ty": "Int", "default": 200 }
+      ],
+      "events": [
+        { "name": "hover", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "selectBar", "params": [{ "name": "index", "ty": "Int" }, { "name": "label", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["header", "empty"] }
+    },
+    {
+      "name": "StackedBarChart",
+      "doc": "Edge-to-edge stacked vertical bar chart from garnet-ui-charts (e.g. GC pause phase breakdown) with percentile readout.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "categories", "ty": "Any", "required": true },
+        { "name": "bars", "ty": "Any", "required": true },
+        { "name": "unit", "ty": "String", "default": "ms" },
+        { "name": "emptyMessage", "ty": "String", "default": "No events recorded yet." },
+        { "name": "height", "ty": "Int", "default": 220 }
+      ],
+      "events": [
+        { "name": "hover", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "selectBar", "params": [{ "name": "label", "ty": "String" }, { "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": ["header", "empty"] }
+    },
+    {
+      "name": "HistogramChart",
+      "doc": "Bucketed distribution histogram from garnet-ui-charts with optional split-ratio ribbon and ranked top-N contributors.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "buckets", "ty": "Any", "required": true },
+        { "name": "ranked", "ty": "Any", "default": [] },
+        { "name": "rankedTitle", "ty": "String", "default": "Top Contributors" },
+        { "name": "unit", "ty": "String", "default": "" },
+        { "name": "emptyMessage", "ty": "String", "default": "No distribution data yet." },
+        { "name": "height", "ty": "Int", "default": 210 }
+      ],
+      "events": [
+        { "name": "hoverBucket", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "selectBucket", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "selectRanked", "params": [{ "name": "label", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["header", "empty"] }
+    },
+    {
+      "name": "HeatmapChart",
+      "doc": "Interactive 2D time-bucketed latency and intensity heatmap from garnet-ui-charts with range selection.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "subtitle", "ty": "String", "default": "" },
+        { "name": "columns", "ty": "Any", "required": true },
+        { "name": "bucketBounds", "ty": "List(Float)", "default": [] },
+        { "name": "unit", "ty": "String", "default": "" },
+        { "name": "accent", "ty": "String", "default": "" },
+        { "name": "height", "ty": "Int", "default": 190 }
+      ],
+      "events": [
+        { "name": "hoverCell", "params": [{ "name": "column", "ty": "Int" }, { "name": "bucket", "ty": "Int" }] },
+        { "name": "selectRange", "params": [{ "name": "startMs", "ty": "Int" }, { "name": "endMs", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": ["header", "empty"] }
+    },
+    {
+      "name": "ScatterChart",
+      "doc": "GPU-accelerated 2D scatter and bubble plot with zoomable axes and hover point inspection.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "points", "ty": "Any", "required": true },
+        { "name": "xLabel", "ty": "String", "default": "" },
+        { "name": "yLabel", "ty": "String", "default": "" },
+        { "name": "xUnit", "ty": "String", "default": "" },
+        { "name": "yUnit", "ty": "String", "default": "" },
+        { "name": "height", "ty": "Int", "default": 200 }
+      ],
+      "events": [
+        { "name": "hoverPoint", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "selectPoint", "params": [{ "name": "index", "ty": "Int" }] },
+        {
+          "name": "brushSelect",
+          "params": [
+            { "name": "xMin", "ty": "Float" },
+            { "name": "xMax", "ty": "Float" },
+            { "name": "yMin", "ty": "Float" },
+            { "name": "yMax", "ty": "Float" }
+          ]
+        }
+      ],
+      "slots": { "default": false, "named": ["header", "empty"] }
+    },
+    {
+      "name": "Sparkline",
+      "doc": "Compact inline GPU trend sparkline for KPI cards, table cells, and status strips.",
+      "properties": [
+        { "name": "values", "ty": "List(Float)", "required": true },
+        { "name": "accent", "ty": "String", "default": "" },
+        { "name": "fill", "ty": "Bool", "default": true },
+        { "name": "strokeWidth", "ty": "Float", "default": 1.5 },
+        { "name": "height", "ty": "Int", "default": 28 }
+      ],
+      "events": [
+        { "name": "hover", "params": [{ "name": "index", "ty": "Int" }, { "name": "value", "ty": "Float" }] }
       ],
       "slots": { "default": false, "named": [] }
     },
     {
-      "name": "DockLayout",
-      "doc": "Multi-panel dockable workspace container.",
+      "name": "Gauge",
+      "doc": "Radial arc or semi-circular GPU meter for utilization, saturation, or quota telemetry.",
       "properties": [
-        { "name": "sidebarWidth", "ty": "Int", "default": 260 },
-        { "name": "inspectorWidth", "ty": "Int", "default": 320 }
+        { "name": "value", "ty": "Float", "required": true },
+        { "name": "min", "ty": "Float", "default": 0.0 },
+        { "name": "max", "ty": "Float", "default": 100.0 },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "unit", "ty": "String", "default": "%" },
+        { "name": "variant", "ty": "String", "default": "arc" },
+        { "name": "size", "ty": "Int", "default": 120 }
       ],
       "events": [],
-      "slots": { "default": false, "named": ["sidebar", "main", "inspector", "bottom"] }
+      "slots": { "default": false, "named": ["center"] }
     },
     {
-      "name": "MetricCard",
-      "doc": "Compact KPI card with sparkline and delta badge.",
+      "name": "OverviewStrip",
+      "doc": "DevTools-style top activity overview strip from garnet-ui-charts with elapsed ruler, stacked buckets, trend overlay, and brush time-range sync.",
       "properties": [
-        { "name": "label", "ty": "String", "required": true },
-        { "name": "value", "ty": "String", "required": true },
-        { "name": "delta", "ty": "String", "default": "" }
+        { "name": "buckets", "ty": "Any", "required": true },
+        { "name": "spanMs", "ty": "Float", "default": 0.0 },
+        { "name": "zoom", "ty": "Float", "default": 1.0 },
+        { "name": "panMs", "ty": "Float", "default": 0.0 },
+        { "name": "trendColor", "ty": "String", "default": "" },
+        { "name": "height", "ty": "Int", "default": 76 }
+      ],
+      "events": [
+        { "name": "selectRange", "params": [{ "name": "startMs", "ty": "Float" }, { "name": "endMs", "ty": "Float" }] },
+        { "name": "viewChange", "params": [{ "name": "zoom", "ty": "Float" }, { "name": "panMs", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "FlameTimeline",
+      "doc": "Microsecond-zoomable collapsible multi-track GPU flamegraph and fiber execution timeline with causal flow arrows.",
+      "properties": [
+        { "name": "spans", "ty": "Any", "required": true },
+        { "name": "tracks", "ty": "Any", "default": [] },
+        { "name": "flows", "ty": "Any", "default": [] },
+        { "name": "zoom", "ty": "Float", "default": 1.0 },
+        { "name": "panMs", "ty": "Float", "default": 0.0 },
+        { "name": "spanMs", "ty": "Float", "default": 0.0 },
+        { "name": "selectedSpanId", "ty": "String", "default": "" },
+        { "name": "emptyMessage", "ty": "String", "default": "No timeline spans recorded." }
+      ],
+      "events": [
+        { "name": "selectSpan", "params": [{ "name": "id", "ty": "String" }] },
+        { "name": "selectTrack", "params": [{ "name": "trackId", "ty": "String" }] },
+        { "name": "toggleTrack", "params": [{ "name": "trackId", "ty": "String" }] },
+        { "name": "viewChange", "params": [{ "name": "zoom", "ty": "Float" }, { "name": "panMs", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": ["toolbar", "empty"] }
+    },
+    {
+      "name": "WaterfallTimeline",
+      "doc": "Hierarchical request and trace span waterfall displaying phase breakdowns, critical paths, and timing bars.",
+      "properties": [
+        { "name": "spans", "ty": "Any", "required": true },
+        { "name": "totalDurationMs", "ty": "Float", "default": 0.0 },
+        { "name": "selectedSpanId", "ty": "String", "default": "" },
+        { "name": "showCriticalPath", "ty": "Bool", "default": false },
+        { "name": "height", "ty": "Int", "default": 320 }
+      ],
+      "events": [
+        { "name": "selectSpan", "params": [{ "name": "id", "ty": "String" }] },
+        { "name": "toggleSpan", "params": [{ "name": "id", "ty": "String" }, { "name": "expanded", "ty": "Bool" }] }
+      ],
+      "slots": { "default": false, "named": ["header", "empty"] }
+    },
+    {
+      "name": "SwimlaneChart",
+      "doc": "Multi-lane sliding-window Gantt swimlane timeline from garnet-ui-charts for OS scheduler threads, fibers, and live utilization.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "spans", "ty": "Any", "required": true },
+        { "name": "paused", "ty": "Bool", "default": false },
+        { "name": "zoom", "ty": "Float", "default": 1.0 },
+        { "name": "pan", "ty": "Float", "default": 0.0 },
+        { "name": "emptyMessage", "ty": "String", "default": "No execution spans recorded." },
+        { "name": "height", "ty": "Int", "default": 240 }
+      ],
+      "events": [
+        { "name": "selectSpan", "params": [{ "name": "lane", "ty": "String" }, { "name": "label", "ty": "String" }] },
+        { "name": "viewChange", "params": [{ "name": "zoom", "ty": "Float" }, { "name": "pan", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": ["header", "empty"] }
+    },
+    {
+      "name": "TopologyGrid",
+      "doc": "Frosted-glass execution-context and thread-pool topology cards from garnet-ui-charts with status halos, queue gauges, and inline steppers.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "groups", "ty": "Any", "required": true },
+        { "name": "emptyMessage", "ty": "String", "default": "No topology groups reported." },
+        { "name": "autoHeight", "ty": "Bool", "default": false },
+        { "name": "framed", "ty": "Bool", "default": true },
+        { "name": "height", "ty": "Int", "default": 260 }
+      ],
+      "events": [
+        { "name": "selectGroup", "params": [{ "name": "title", "ty": "String" }] },
+        { "name": "adjustGroup", "params": [{ "name": "title", "ty": "String" }, { "name": "delta", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": ["header", "empty"] }
+    },
+    {
+      "name": "SliceBalanceCard",
+      "doc": "Compact glass balance card contrasting cooperative versus long-running execution slices.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "Slice Balance" },
+        { "name": "cooperativeCount", "ty": "Int", "required": true },
+        { "name": "longCount", "ty": "Int", "required": true },
+        { "name": "cooperativeLabel", "ty": "String", "default": "Cooperative" },
+        { "name": "longLabel", "ty": "String", "default": "Long" },
+        { "name": "height", "ty": "Int", "default": 94 }
       ],
       "events": [
         { "name": "click", "params": [] }
       ],
-      "slots": { "default": false, "named": ["sparkline"] }
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "MemoryMap",
+      "doc": "GPU-rendered heap and arena memory region map visualizing live, free, pinned, and fragmented pages.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "regions", "ty": "Any", "required": true },
+        { "name": "totalBytes", "ty": "Int", "default": 0 },
+        { "name": "selectedRegionId", "ty": "String", "default": "" },
+        { "name": "height", "ty": "Int", "default": 180 }
+      ],
+      "events": [
+        { "name": "hoverRegion", "params": [{ "name": "id", "ty": "String" }] },
+        { "name": "selectRegion", "params": [{ "name": "id", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["header", "legend"] }
+    },
+    {
+      "name": "CallTree",
+      "doc": "Interactive top-down and bottom-up call-stack profiler tree with weight bars, category colors, and hot-path expansion.",
+      "properties": [
+        { "name": "frames", "ty": "Any", "required": true },
+        { "name": "mode", "ty": "String", "default": "topDown" },
+        { "name": "maxVisibleRows", "ty": "Int", "default": 140 },
+        { "name": "emptyMessage", "ty": "String", "default": "No stack sample captured yet." }
+      ],
+      "events": [
+        { "name": "selectFrame", "params": [{ "name": "id", "ty": "String" }, { "name": "symbol", "ty": "String" }] },
+        { "name": "modeChange", "params": [{ "name": "mode", "ty": "String" }] },
+        { "name": "toggleFrame", "params": [{ "name": "id", "ty": "String" }, { "name": "expanded", "ty": "Bool" }] }
+      ],
+      "slots": { "default": false, "named": ["toolbar", "empty"] }
+    },
+    {
+      "name": "GraphEditor",
+      "doc": "Interactive GPU node-graph and DAG editor canvas from garnet-ui-graph with typed ports and bezier wires.",
+      "properties": [
+        { "name": "nodes", "ty": "Any", "required": true },
+        { "name": "edges", "ty": "Any", "default": [] },
+        { "name": "zoom", "ty": "Float", "default": 1.0 },
+        { "name": "readOnly", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "selectNode", "params": [{ "name": "id", "ty": "String" }] },
+        {
+          "name": "connect",
+          "params": [
+            { "name": "fromNode", "ty": "String" },
+            { "name": "fromPort", "ty": "String" },
+            { "name": "toNode", "ty": "String" },
+            { "name": "toPort", "ty": "String" }
+          ]
+        },
+        {
+          "name": "moveNode",
+          "params": [
+            { "name": "id", "ty": "String" },
+            { "name": "x", "ty": "Float" },
+            { "name": "y", "ty": "Float" }
+          ]
+        }
+      ],
+      "slots": { "default": false, "named": ["toolbar", "overlay"] }
+    },
+    {
+      "name": "CurveEditor",
+      "doc": "GPU animation and easing keyframe curve editor from garnet-ui-timeline with tangent handles and snapping.",
+      "properties": [
+        { "name": "curves", "ty": "Any", "required": true },
+        { "name": "playheadMs", "ty": "Float", "default": 0.0 },
+        { "name": "snap", "ty": "Bool", "default": true },
+        { "name": "readOnly", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        {
+          "name": "changeKeyframe",
+          "params": [
+            { "name": "curveId", "ty": "String" },
+            { "name": "index", "ty": "Int" },
+            { "name": "timeMs", "ty": "Float" },
+            { "name": "value", "ty": "Float" }
+          ]
+        },
+        { "name": "scrub", "params": [{ "name": "timeMs", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": ["toolbar"] }
+    },
+    {
+      "name": "WaveformView",
+      "doc": "GPU-accelerated audio and signal waveform or spectrogram viewport from garnet-ui-waveform.",
+      "properties": [
+        { "name": "samples", "ty": "Handle", "required": true },
+        { "name": "mode", "ty": "String", "default": "waveform" },
+        { "name": "zoom", "ty": "Float", "default": 1.0 },
+        { "name": "playhead", "ty": "Float", "default": 0.0 },
+        { "name": "height", "ty": "Int", "default": 140 }
+      ],
+      "events": [
+        { "name": "seek", "params": [{ "name": "position", "ty": "Float" }] },
+        { "name": "selectRange", "params": [{ "name": "start", "ty": "Float" }, { "name": "end", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": ["overlay"] }
+    },
+    {
+      "name": "DockLayout",
+      "doc": "Multi-panel dockable desktop workspace container with collapsible sidebar, inspector, and bottom drawer.",
+      "properties": [
+        { "name": "sidebarWidth", "ty": "Int", "default": 260 },
+        { "name": "inspectorWidth", "ty": "Int", "default": 320 },
+        { "name": "bottomHeight", "ty": "Int", "default": 200 },
+        { "name": "sidebarCollapsed", "ty": "Bool", "default": false },
+        { "name": "inspectorCollapsed", "ty": "Bool", "default": false },
+        { "name": "bottomCollapsed", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "resizeSidebar", "params": [{ "name": "width", "ty": "Int" }] },
+        { "name": "resizeInspector", "params": [{ "name": "width", "ty": "Int" }] },
+        { "name": "resizeBottom", "params": [{ "name": "height", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": ["sidebar", "main", "inspector", "bottom"] }
+    },
+    {
+      "name": "SplitPane",
+      "doc": "Resizable two-pane horizontal or vertical split container with draggable divider.",
+      "properties": [
+        { "name": "axis", "ty": "String", "default": "horizontal" },
+        { "name": "ratio", "ty": "Float", "default": 0.5 },
+        { "name": "minFirst", "ty": "Int", "default": 120 },
+        { "name": "minSecond", "ty": "Int", "default": 120 },
+        { "name": "collapsible", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "resize", "params": [{ "name": "ratio", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": ["first", "second"] }
+    },
+    {
+      "name": "TabBar",
+      "doc": "Desktop workspace tab strip supporting active selection, closable tabs, and leading/trailing chrome.",
+      "properties": [
+        { "name": "activeIndex", "ty": "Int", "default": 0 },
+        { "name": "closable", "ty": "Bool", "default": false },
+        { "name": "variant", "ty": "String", "default": "underline" }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "close", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "reorder", "params": [{ "name": "from", "ty": "Int" }, { "name": "to", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": ["leading", "trailing"] }
+    },
+    {
+      "name": "TabPanel",
+      "doc": "Content panel associated with a tab item inside a tabbed workspace view.",
+      "properties": [
+        { "name": "id", "ty": "String", "required": true },
+        { "name": "label", "ty": "String", "required": true },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "badge", "ty": "String", "default": "" },
+        { "name": "active", "ty": "Bool", "default": false },
+        { "name": "closable", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "activate", "params": [{ "name": "id", "ty": "String" }] },
+        { "name": "close", "params": [{ "name": "id", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["header"] }
+    },
+    {
+      "name": "TitleBar",
+      "doc": "Desktop window title bar with draggable region, subtitle, and leading/center/trailing chrome slots.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "subtitle", "ty": "String", "default": "" },
+        { "name": "showWindowControls", "ty": "Bool", "default": true },
+        { "name": "height", "ty": "Int", "default": 38 }
+      ],
+      "events": [
+        { "name": "doubleClick", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["leading", "center", "trailing"] }
+    },
+    {
+      "name": "StatusBar",
+      "doc": "Bottom desktop workspace status strip for live connection health, counts, and cursor telemetry.",
+      "properties": [
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "severity", "ty": "String", "default": "neutral" },
+        { "name": "height", "ty": "Int", "default": 26 }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["leading", "trailing"] }
+    },
+    {
+      "name": "Toolbar",
+      "doc": "Horizontal or vertical desktop action bar grouping icon buttons, segmented controls, and filters.",
+      "properties": [
+        { "name": "orientation", "ty": "String", "default": "horizontal" },
+        { "name": "dense", "ty": "Bool", "default": false }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["leading", "trailing"] }
+    },
+    {
+      "name": "Sidebar",
+      "doc": "Collapsible navigation or explorer sidebar pane with header and footer regions.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "side", "ty": "String", "default": "left" },
+        { "name": "width", "ty": "Int", "default": 260 },
+        { "name": "collapsed", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "collapseChange", "params": [{ "name": "collapsed", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": ["header", "footer"] }
+    },
+    {
+      "name": "InspectorPane",
+      "doc": "Right-side detail and property inspector drawer for selected telemetry spans, nodes, or resources.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "subtitle", "ty": "String", "default": "" },
+        { "name": "open", "ty": "Bool", "default": true },
+        { "name": "width", "ty": "Int", "default": 320 }
+      ],
+      "events": [
+        { "name": "close", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["header", "actions", "footer"] }
+    },
+    {
+      "name": "Panel",
+      "doc": "Framed Garnet UI surface container with optional header bar, actions, and clipping.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "subtitle", "ty": "String", "default": "" },
+        { "name": "bordered", "ty": "Bool", "default": true },
+        { "name": "padded", "ty": "Bool", "default": true }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["header", "actions", "footer"] }
+    },
+    {
+      "name": "Card",
+      "doc": "Elevated frosted-glass or surface card container for telemetry summaries and controls.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "subtitle", "ty": "String", "default": "" },
+        { "name": "interactive", "ty": "Bool", "default": false },
+        { "name": "selected", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["header", "actions", "footer"] }
+    },
+    {
+      "name": "CollapsibleSection",
+      "doc": "Expandable disclosure section with header label, optional badge, and collapsible body.",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "open", "ty": "Bool", "default": true },
+        { "name": "badge", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "toggle", "params": [{ "name": "open", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": ["actions"] }
+    },
+    {
+      "name": "Accordion",
+      "doc": "Multi-section accordion container coordinating collapsible content panes.",
+      "properties": [
+        { "name": "activeIndex", "ty": "Int", "default": -1 },
+        { "name": "allowMultiple", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Breadcrumb",
+      "doc": "Hierarchical navigation trail showing current workspace path segments.",
+      "properties": [
+        { "name": "items", "ty": "Any", "required": true },
+        { "name": "separator", "ty": "String", "default": "/" }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "id", "ty": "String" }, { "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "TreeView",
+      "doc": "Hierarchical expandable tree control with keyboard navigation and item selection.",
+      "properties": [
+        { "name": "items", "ty": "Any", "required": true },
+        { "name": "selectedId", "ty": "String", "default": "" },
+        { "name": "expandedIds", "ty": "List(String)", "default": [] },
+        { "name": "indent", "ty": "Int", "default": 16 }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "id", "ty": "String" }] },
+        { "name": "toggle", "params": [{ "name": "id", "ty": "String" }, { "name": "expanded", "ty": "Bool" }] },
+        { "name": "activate", "params": [{ "name": "id", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["empty"] }
+    },
+    {
+      "name": "DataTable",
+      "doc": "Virtualized sortable data table with sticky pinned headers, resizable columns, and row selection.",
+      "properties": [
+        { "name": "columns", "ty": "Any", "required": true },
+        { "name": "rows", "ty": "Any", "required": true },
+        { "name": "sortColumn", "ty": "String", "default": "" },
+        { "name": "sortAscending", "ty": "Bool", "default": true },
+        { "name": "selectedRowId", "ty": "String", "default": "" },
+        { "name": "rowHeight", "ty": "Int", "default": 28 },
+        { "name": "striped", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "selectRow", "params": [{ "name": "id", "ty": "String" }, { "name": "index", "ty": "Int" }] },
+        { "name": "activateRow", "params": [{ "name": "id", "ty": "String" }, { "name": "index", "ty": "Int" }] },
+        { "name": "sort", "params": [{ "name": "column", "ty": "String" }, { "name": "ascending", "ty": "Bool" }] }
+      ],
+      "slots": { "default": false, "named": ["toolbar", "empty"] }
+    },
+    {
+      "name": "LogViewer",
+      "doc": "High-throughput virtualized streaming log viewer with severity filtering, search highlighting, and auto-tail.",
+      "properties": [
+        { "name": "entries", "ty": "Any", "required": true },
+        { "name": "follow", "ty": "Bool", "default": true },
+        { "name": "filter", "ty": "String", "default": "" },
+        { "name": "minLevel", "ty": "String", "default": "debug" },
+        { "name": "wrapLines", "ty": "Bool", "default": false },
+        { "name": "showTimestamps", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "selectEntry", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "followChange", "params": [{ "name": "follow", "ty": "Bool" }] }
+      ],
+      "slots": { "default": false, "named": ["toolbar", "empty"] }
+    },
+    {
+      "name": "CodeView",
+      "doc": "Syntax-highlighted monospace source and stack-frame viewer with line numbers and active-line emphasis.",
+      "properties": [
+        { "name": "source", "ty": "String", "required": true },
+        { "name": "language", "ty": "String", "default": "" },
+        { "name": "startLine", "ty": "Int", "default": 1 },
+        { "name": "highlightLine", "ty": "Int", "default": 0 },
+        { "name": "showLineNumbers", "ty": "Bool", "default": true },
+        { "name": "wrapLines", "ty": "Bool", "default": false },
+        { "name": "readOnly", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "selectLine", "params": [{ "name": "line", "ty": "Int" }] },
+        { "name": "change", "params": [{ "name": "source", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["header"] }
+    },
+    {
+      "name": "CommandPalette",
+      "doc": "Fuzzy-searchable floating keyboard command palette overlay for quick actions and navigation.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "query", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "Type a command..." },
+        { "name": "actions", "ty": "Any", "default": [] }
+      ],
+      "events": [
+        { "name": "queryChange", "params": [{ "name": "query", "ty": "String" }] },
+        { "name": "selectAction", "params": [{ "name": "id", "ty": "String" }] },
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["empty"] }
+    },
+    {
+      "name": "Modal",
+      "doc": "Centered modal dialog overlay with dimmed backdrop, title header, and escape dismissal.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "width", "ty": "Int", "default": 480 },
+        { "name": "dismissible", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["header", "footer"] }
+    },
+    {
+      "name": "Popover",
+      "doc": "Floating frosted-glass contextual popover anchored relative to a trigger element.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "placement", "ty": "String", "default": "bottom" },
+        { "name": "width", "ty": "Int", "default": 260 },
+        { "name": "gap", "ty": "Int", "default": 6 },
+        { "name": "dismissible", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["trigger"] }
+    },
+    {
+      "name": "ContextMenu",
+      "doc": "Right-click and secondary-action floating menu overlay with keyboard shortcuts and separators.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "items", "ty": "Any", "default": [] },
+        { "name": "width", "ty": "Int", "default": 180 }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "id", "ty": "String" }] },
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "DropdownMenu",
+      "doc": "Trigger-anchored floating dropdown action menu.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "items", "ty": "Any", "default": [] },
+        { "name": "placement", "ty": "String", "default": "bottom-start" },
+        { "name": "width", "ty": "Int", "default": 180 }
+      ],
+      "events": [
+        { "name": "openChange", "params": [{ "name": "open", "ty": "Bool" }] },
+        { "name": "select", "params": [{ "name": "id", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["trigger"] }
+    },
+    {
+      "name": "Toast",
+      "doc": "Transient floating notification banner with severity styling and automatic dismissal timer.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "message", "ty": "String", "required": true },
+        { "name": "severity", "ty": "String", "default": "info" },
+        { "name": "durationMs", "ty": "Int", "default": 3000 },
+        { "name": "closable", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] },
+        { "name": "action", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["action"] }
+    },
+    {
+      "name": "Tooltip",
+      "doc": "Native GPU hover tooltip bubble anchored around its child element.",
+      "properties": [
+        { "name": "text", "ty": "String", "required": true },
+        { "name": "placement", "ty": "String", "default": "top" },
+        { "name": "delayMs", "ty": "Int", "default": 350 }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["content"] }
+    },
+    {
+      "name": "Banner",
+      "doc": "Inline full-width informational, warning, or diagnostic alert banner.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "message", "ty": "String", "required": true },
+        { "name": "severity", "ty": "String", "default": "info" },
+        { "name": "closable", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "dismiss", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["icon", "actions"] }
+    },
+    {
+      "name": "Badge",
+      "doc": "Compact status indicator or numeric counter badge.",
+      "properties": [
+        { "name": "text", "ty": "String", "required": true },
+        { "name": "tone", "ty": "String", "default": "neutral" },
+        { "name": "variant", "ty": "String", "default": "subtle" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Tag",
+      "doc": "Categorization or filter tag chip with optional icon and remove control.",
+      "properties": [
+        { "name": "label", "ty": "String", "required": true },
+        { "name": "tone", "ty": "String", "default": "neutral" },
+        { "name": "removable", "ty": "Bool", "default": false },
+        { "name": "selected", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "click", "params": [] },
+        { "name": "remove", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["icon"] }
+    },
+    {
+      "name": "Pill",
+      "doc": "Rounded capsule pill label or toggleable filter chip.",
+      "properties": [
+        { "name": "label", "ty": "String", "required": true },
+        { "name": "tone", "ty": "String", "default": "neutral" },
+        { "name": "active", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["leading", "trailing"] }
+    },
+    {
+      "name": "ProgressBar",
+      "doc": "Linear GPU progress indicator supporting determinate fractions and indeterminate shimmer.",
+      "properties": [
+        { "name": "value", "ty": "Float", "default": 0.0 },
+        { "name": "max", "ty": "Float", "default": 1.0 },
+        { "name": "indeterminate", "ty": "Bool", "default": false },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "tone", "ty": "String", "default": "accent" },
+        { "name": "height", "ty": "Int", "default": 8 }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Spinner",
+      "doc": "Animated GPU loading spinner ring for async queries and host commands.",
+      "properties": [
+        { "name": "size", "ty": "Int", "default": 18 },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "tone", "ty": "String", "default": "accent" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Skeleton",
+      "doc": "Animated loading placeholder block matching target content dimensions.",
+      "properties": [
+        { "name": "width", "ty": "Int", "default": 120 },
+        { "name": "height", "ty": "Int", "default": 16 },
+        { "name": "radius", "ty": "Int", "default": 4 }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Divider",
+      "doc": "Hairline horizontal or vertical separator rule with optional inset label.",
+      "properties": [
+        { "name": "orientation", "ty": "String", "default": "horizontal" },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "inset", "ty": "Int", "default": 0 }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Icon",
+      "doc": "Crisp vector or MSDF glyph icon rendered by Garnet's icon atlas.",
+      "properties": [
+        { "name": "name", "ty": "String", "required": true },
+        { "name": "size", "ty": "Int", "default": 16 },
+        { "name": "color", "ty": "String", "default": "" },
+        { "name": "label", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "KeyboardKey",
+      "doc": "Styled keycap badge displaying a keyboard shortcut chord.",
+      "properties": [
+        { "name": "text", "ty": "String", "required": true }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Avatar",
+      "doc": "Circular user or service avatar displaying initials, image source, and optional status indicator.",
+      "properties": [
+        { "name": "name", "ty": "String", "required": true },
+        { "name": "initials", "ty": "String", "default": "" },
+        { "name": "src", "ty": "String", "default": "" },
+        { "name": "size", "ty": "Int", "default": 32 },
+        { "name": "status", "ty": "String", "default": "" }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Slider",
+      "doc": "Continuous or stepped range slider control with drag scrubbing and keyboard adjustments.",
+      "properties": [
+        { "name": "value", "ty": "Float", "required": true },
+        { "name": "min", "ty": "Float", "default": 0.0 },
+        { "name": "max", "ty": "Float", "default": 1.0 },
+        { "name": "step", "ty": "Float", "default": 0.0 },
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "value", "ty": "Float" }] },
+        { "name": "commit", "params": [{ "name": "value", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "NumberInput",
+      "doc": "Numeric stepper input with bounds clamping, step increments, and optional unit suffix.",
+      "properties": [
+        { "name": "value", "ty": "Float", "required": true },
+        { "name": "min", "ty": "Float", "default": -1000000000.0 },
+        { "name": "max", "ty": "Float", "default": 1000000000.0 },
+        { "name": "step", "ty": "Float", "default": 1.0 },
+        { "name": "precision", "ty": "Int", "default": 0 },
+        { "name": "unit", "ty": "String", "default": "" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "value", "ty": "Float" }] },
+        { "name": "commit", "params": [{ "name": "value", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "SearchInput",
+      "doc": "Filter and search input box with leading search glyph and clear action.",
+      "properties": [
+        { "name": "value", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "Search..." },
+        { "name": "clearable", "ty": "Bool", "default": true },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "input", "params": [{ "name": "value", "ty": "String" }] },
+        { "name": "submit", "params": [{ "name": "value", "ty": "String" }] },
+        { "name": "clear", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["trailing"] }
+    },
+    {
+      "name": "SegmentedControl",
+      "doc": "Mutually exclusive pill-well mode selector (e.g. Top-Down / Bottom-Up or Live / Frozen).",
+      "properties": [
+        { "name": "options", "ty": "List(String)", "required": true },
+        { "name": "selectedIndex", "ty": "Int", "default": 0 },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "index", "ty": "Int" }, { "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "ToggleGroup",
+      "doc": "Grouped toggle buttons supporting single or multi-select filter toggles.",
+      "properties": [
+        { "name": "options", "ty": "List(String)", "required": true },
+        { "name": "selected", "ty": "List(Int)", "default": [] },
+        { "name": "exclusive", "ty": "Bool", "default": false },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "selected", "ty": "List(Int)" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "RadioGroup",
+      "doc": "Vertical or horizontal radio button group for single-choice selection.",
+      "properties": [
+        { "name": "options", "ty": "List(String)", "required": true },
+        { "name": "selectedIndex", "ty": "Int", "default": 0 },
+        { "name": "orientation", "ty": "String", "default": "vertical" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "index", "ty": "Int" }, { "name": "value", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "DateRangePicker",
+      "doc": "Calendar range picker popover for selecting start and end dates or timestamps.",
+      "properties": [
+        { "name": "start", "ty": "String", "default": "" },
+        { "name": "end", "ty": "String", "default": "" },
+        { "name": "minDate", "ty": "String", "default": "" },
+        { "name": "maxDate", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "Select date range" },
+        { "name": "disabled", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "start", "ty": "String" }, { "name": "end", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["presets"] }
+    },
+    {
+      "name": "TimeRangeSelector",
+      "doc": "Telemetry rolling-window and live/pause time-range selector (e.g. 1m, 5m, 15m, 1h, custom).",
+      "properties": [
+        { "name": "preset", "ty": "String", "default": "5m" },
+        { "name": "presets", "ty": "List(String)", "default": ["1m", "5m", "15m", "1h", "6h", "24h"] },
+        { "name": "live", "ty": "Bool", "default": true },
+        { "name": "startMs", "ty": "Int", "default": 0 },
+        { "name": "endMs", "ty": "Int", "default": 0 }
+      ],
+      "events": [
+        { "name": "selectPreset", "params": [{ "name": "preset", "ty": "String" }] },
+        { "name": "selectRange", "params": [{ "name": "startMs", "ty": "Int" }, { "name": "endMs", "ty": "Int" }] },
+        { "name": "liveChange", "params": [{ "name": "live", "ty": "Bool" }] }
+      ],
+      "slots": { "default": false, "named": ["trailing"] }
+    },
+    {
+      "name": "Canvas",
+      "doc": "Direct Garnet 2D vector drawing surface backed by a host Handle.",
+      "properties": [
+        { "name": "surface", "ty": "Handle", "required": true },
+        { "name": "width", "ty": "Int", "default": 0 },
+        { "name": "height", "ty": "Int", "default": 0 },
+        { "name": "interactive", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "pointerDown", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }, { "name": "button", "ty": "Int" }] },
+        { "name": "pointerMove", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }] },
+        { "name": "pointerUp", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }, { "name": "button", "ty": "Int" }] },
+        { "name": "wheel", "params": [{ "name": "dx", "ty": "Float" }, { "name": "dy", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": ["overlay"] }
+    },
+    {
+      "name": "GpuSurface",
+      "doc": "Direct GPU texture, framebuffer, or custom shader viewport hosted inside the Garnet scene graph.",
+      "properties": [
+        { "name": "surface", "ty": "Handle", "required": true },
+        { "name": "width", "ty": "Int", "default": 0 },
+        { "name": "height", "ty": "Int", "default": 0 },
+        { "name": "pixelRatio", "ty": "Float", "default": 1.0 },
+        { "name": "vsync", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "resize", "params": [{ "name": "width", "ty": "Int" }, { "name": "height", "ty": "Int" }] },
+        { "name": "pointerDown", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }, { "name": "button", "ty": "Int" }] },
+        { "name": "pointerMove", "params": [{ "name": "x", "ty": "Float" }, { "name": "y", "ty": "Float" }] },
+        { "name": "wheel", "params": [{ "name": "dx", "ty": "Float" }, { "name": "dy", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": ["overlay"] }
     }
   ],
   "styles": [
