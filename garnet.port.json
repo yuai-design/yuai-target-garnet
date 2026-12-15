@@ -19,14 +19,58 @@
     "SplitPane"
   ],
   "styles": [
-    "padding", "margin", "gap", "border", "corner-radius", "border-radius",
-    "color", "background", "font-family", "font-weight", "font-size", "line-height",
-    "text-align", "text-decoration", "white-space", "text-overflow",
-    "display", "flex-direction", "flex-grow", "flex-shrink", "flex-basis",
-    "align-items", "justify-content", "overflow", "width", "height",
-    "min-width", "min-height", "max-width", "max-height",
-    "opacity", "cursor", "backdrop-blur", "gpu-blur", "z-index"
+    "display", "flex", "flex-direction", "flex-wrap", "flex-grow", "flex-shrink", "flex-basis",
+    "align-items", "align-self", "align-content", "justify-content", "justify-self", "order",
+    "gap", "row-gap", "column-gap",
+    "grid-template-columns", "grid-template-rows", "grid-column", "grid-row",
+    "grid-auto-flow", "grid-auto-columns", "grid-auto-rows",
+    "place-items", "place-content", "place-self",
+
+    "box-sizing", "aspect-ratio",
+    "width", "height", "min-width", "min-height", "max-width", "max-height",
+
+    "padding", "padding-top", "padding-right", "padding-bottom", "padding-left",
+    "padding-inline", "padding-block",
+    "margin", "margin-top", "margin-right", "margin-bottom", "margin-left",
+    "margin-inline", "margin-block",
+
+    "border", "border-top", "border-right", "border-bottom", "border-left",
+    "border-width", "border-style", "border-color",
+    "border-top-width", "border-right-width", "border-bottom-width", "border-left-width",
+    "border-top-color", "border-right-color", "border-bottom-color", "border-left-color",
+    "outline", "outline-width", "outline-style", "outline-color", "outline-offset",
+
+    "corner-radius", "border-radius",
+    "border-top-left-radius", "border-top-right-radius",
+    "border-bottom-right-radius", "border-bottom-left-radius",
+
+    "color", "background", "background-color", "background-image", "fill", "stroke",
+
+    "font-family", "font-weight", "font-size", "font-style", "font-variant-numeric",
+    "line-height", "letter-spacing", "text-align", "text-decoration", "text-transform",
+    "white-space", "text-overflow", "word-break", "overflow-wrap", "vertical-align", "user-select",
+
+    "overflow", "overflow-x", "overflow-y", "scrollbar-width", "scrollbar-color", "overscroll-behavior",
+
+    "opacity", "visibility", "box-shadow", "text-shadow",
+    "backdrop-blur", "gpu-blur", "backdrop-filter", "filter",
+    "transform", "transform-origin", "mix-blend-mode", "clip-path",
+
+    "cursor", "pointer-events",
+
+    "position", "top", "right", "bottom", "left", "inset", "z-index",
+
+    "transition", "transition-property", "transition-duration",
+    "transition-timing-function", "transition-delay", "animation"
   ],
-  "events": ["click", "input", "change", "submit", "focus", "blur", "key", "keydown", "hover", "wheel", "drag"],
+  "events": [
+    "click", "dblclick", "contextmenu",
+    "input", "change", "submit",
+    "focus", "blur",
+    "key", "keydown", "keyup",
+    "hover", "mouseenter", "mouseleave",
+    "mousedown", "mouseup", "mousemove",
+    "wheel", "scroll", "drag", "resize"
+  ],
   "normalizes": {}
 }
