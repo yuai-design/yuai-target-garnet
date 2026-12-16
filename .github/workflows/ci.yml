@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout yuai-target-garnet
+        uses: actions/checkout@v4
+        with:
+          path: yuai-target-garnet
+
+      - name: Checkout yuai-source-crystal
+        uses: actions/checkout@v4
+        with:
+          repository: yuai-design/yuai-source-crystal
+          path: yuai-source-crystal
+
+      - name: Setup Crystal
+        uses: crystal-lang/install-crystal@v1
+
+      - name: Typecheck Garnet target sources
+        working-directory: yuai-target-garnet
+        run: |
+          CRYSTAL_PATH="$(crystal env CRYSTAL_PATH):../yuai-source-crystal/src" \
+            crystal build --no-codegen src/yuai_target_garnet.cr
+
+      - name: Run Crystal specs
+        working-directory: yuai-target-garnet
+        run: crystal spec
