@@ -1,5 +1,6 @@
 require "json"
 require "yuai"
+require "./bridge_client"
 
 module Yuai::Target::Garnet
   PORT_MANIFEST_PATH = File.expand_path("../garnet.port.json", __DIR__)
