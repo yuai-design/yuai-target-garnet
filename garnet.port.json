@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 13,
   "entry": "std::Box",
   "targets": [],
   "requires": {
@@ -142,19 +142,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -588,19 +575,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -1020,19 +994,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -1413,19 +1374,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -1739,19 +1687,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -2190,19 +2125,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -2656,19 +2578,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -3134,19 +3043,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -3599,19 +3495,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -4040,19 +3923,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -4514,19 +4384,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -5022,19 +4879,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -5556,19 +5400,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -5960,19 +5791,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -6441,19 +6259,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -6910,19 +6715,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -7339,19 +7131,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -7788,19 +7567,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -8304,19 +8070,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -8788,19 +8541,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -9319,19 +9059,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -9803,19 +9530,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -10254,19 +9968,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -10756,19 +10457,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -11222,19 +10910,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -11703,19 +11378,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -12172,19 +11834,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -12615,19 +12264,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -13130,19 +12766,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -13627,19 +13250,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -14177,19 +13787,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -14657,19 +14254,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -15092,19 +14676,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -15557,19 +15128,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -15969,19 +15527,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -16449,19 +15994,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -16949,19 +16481,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -17411,19 +16930,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -17935,19 +17441,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -18413,19 +17906,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -18876,19 +18356,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -19319,19 +18786,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -19801,19 +19255,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -20350,19 +19791,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -20915,19 +20343,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -21388,19 +20803,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -21798,19 +21200,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -22309,19 +21698,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -22767,19 +22143,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -23266,19 +22629,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -23753,19 +23103,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -24284,19 +23621,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -24750,19 +24074,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -25199,19 +24510,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -25672,19 +24970,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -26129,19 +25414,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -26556,19 +25828,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -27057,19 +26316,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -27499,19 +26745,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "default": {
             "ops": [
@@ -27961,19 +27194,6 @@
               }
             ]
           }
-        },
-        {
-          "name": "clip",
-          "ty": "Bool",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "Bool": false
-                }
-              }
-            ]
-          }
         }
       ],
       "events": [
@@ -28319,13 +27539,6 @@
         },
         {
           "name": "focusable",
-          "ty": "Bool",
-          "required": false,
-          "default": false,
-          "doc": null
-        },
-        {
-          "name": "clip",
           "ty": "Bool",
           "required": false,
           "default": false,

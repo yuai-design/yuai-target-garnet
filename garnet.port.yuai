@@ -14,7 +14,6 @@ port garnet {
   global property tooltip: String = null;
   global property disabled: Bool = false;
   global property focusable: Bool = false;
-  global property clip: Bool = false;
 
   global event click();
   global event doubleClick();
