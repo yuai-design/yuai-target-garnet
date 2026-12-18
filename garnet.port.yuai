@@ -1,4 +1,4 @@
-// Garnet UI native desktop output port manifest & portable `module std` bindings.
+// Garnet UI native desktop output port manifest & portable `module generic` bindings.
 // Covers authentic `garnet-ui` core layout, typography, media/GPU, input controls,
 // desktop workspace/docking, navigation, structured views, overlays, and feedback widgets.
 // Data-visualization & charting widgets live in the companion `garnet_charts` add-on pack.
@@ -906,7 +906,7 @@ port garnet {
   }
 }
 
-module std {
+module generic {
   component Box {
     fun render {
       <garnet::Panel>
